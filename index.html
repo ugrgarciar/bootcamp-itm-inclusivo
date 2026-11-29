@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootcamp ITM Inclusivo | Prototipo</title>
+<style>
+:root{
+ --navy:#173b68;--navy2:#24598d;--blue:#397db7;--blue-soft:#eaf3fb;
+ --purple:#7050a5;--purple-soft:#f1ecfa;--green:#27845c;--green-soft:#eaf5ef;
+ --gold:#b27b20;--gold-soft:#fbf3df;--ink:#1f2c3d;--muted:#687789;
+ --line:#dce4ed;--bg:#f4f7fb;--shadow:0 8px 24px rgba(24,49,78,.07)
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(110deg,#15365f,#24598d);color:#fff;padding:18px max(20px,calc((100% - 1360px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{height:44px;width:44px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;font-size:23px}
+.brand h1{font-size:20px;line-height:1.1;margin:0}.brand p{font-size:12px;color:#dce8f4;margin:5px 0 0}
+.topnote{font-size:11px;border:1px solid #ffffff55;padding:7px 11px;border-radius:50px}
+.wrap{max-width:1360px;margin:auto;padding:22px 22px 38px}
+.modebar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.modebar button{border:1px solid var(--line);background:#fff;color:#42566e;border-radius:10px;padding:10px 15px;font-weight:700}
+.modebar button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.view{display:none}.view.active{display:block;animation:appear .2s ease}
+@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+h2{color:#1e3552;font-size:24px;margin:0 0 5px}.lead{margin:0;color:var(--muted);max-width:850px}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:17px}
+.tag{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700;background:var(--blue-soft);color:#28618e}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:15px;color:#29415f;margin:0 0 7px}.card p{color:var(--muted);font-size:12px;margin:0}
+.grid{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero{padding:19px 21px;border:1px solid #d9e3f1;border-radius:14px;background:linear-gradient(110deg,#e9f2fc,#f3effb);margin-bottom:15px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.hero h3{font-size:18px;color:#203e65;margin:0 0 5px}.hero p{font-size:13px;color:#5d6c7d;margin:0;max-width:760px}.heroicon{font-size:38px}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700}.btn.secondary{background:white;color:var(--navy);border:1px solid #cbd8e6}.btn.light{background:#edf4fb;color:#244e7d}.btn.small{font-size:11px;padding:7px 10px}
+.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:17px 0 9px}.sectiontitle h3{font-size:15px;color:#29415f;margin:0}.muted{color:var(--muted);font-size:11px}
+.form{max-width:760px;margin:auto}.formhead{margin-bottom:13px}.formhead h3{font-size:17px;color:#29415f;margin:0 0 4px}.formhead p{font-size:12px;color:var(--muted);margin:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#43556b}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d6e0ea;border-radius:8px;background:white;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #d7e9f7;border-color:#74a0c8}
+.helper{font-size:10px;color:#7f8b99}
+.note{padding:11px 13px;border-radius:8px;background:#f1f6fb;border-left:4px solid var(--blue);font-size:11px;color:#405b77;margin-top:12px}
+.note.gold{background:#fff9eb;border-left-color:var(--gold);color:#76591f}
+.note.green{background:#f0f8f3;border-left-color:var(--green);color:#35674e}
+.success{display:none;margin-top:12px;background:var(--green-soft);color:#256746;padding:10px 12px;border-radius:8px;font-size:12px}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.step{background:#f5f8fb;border:1px solid #e1e8ef;border-radius:8px;padding:7px 10px;font-size:10px;color:#52667c}
+.stat{display:flex;justify-content:space-between;gap:8px}.stat strong{display:block;font-size:24px;color:#203c60;margin:3px 0}.stat span{font-size:11px;color:var(--muted)}.iconbox{width:36px;height:36px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;font-size:18px}
+.adminlayout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:15px}
+.sidenav{background:white;border:1px solid var(--line);border-radius:13px;padding:10px;height:max-content}
+.sidenav button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:8px;color:#536276;font-size:12px;font-weight:700;margin:2px 0}
+.sidenav button.active{background:var(--blue-soft);color:var(--navy)}
+.adminsection{display:none}.adminsection.active{display:block}
+.check{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:12px;color:#4d5f72}.check input{width:auto;margin-top:3px}
+.progress{height:7px;background:#edf1f5;border-radius:30px;overflow:hidden}.progress span{height:100%;display:block;background:#4388b9}
+.metric{display:flex;justify-content:space-between;font-size:11px;margin:10px 0 4px}.metric strong{color:#2c496b}
+.module{display:flex;gap:10px;border-bottom:1px solid #edf1f5;padding:11px 0}.module:last-child{border:0}.moduleico{width:35px;height:35px;border-radius:9px;background:var(--blue-soft);display:grid;place-items:center;flex-shrink:0}
+.module strong{font-size:12px;color:#29415f}.module p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.mini-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:11px;padding:12px;background:white}.mini b{display:block;font-size:12px;color:#29415f;margin-bottom:4px}.mini p{font-size:11px;color:var(--muted);margin:0}
+table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.04em;color:#718094;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid #edf1f5;vertical-align:top;color:#4c5d70}
+.tablewrap{overflow:auto}.projectgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.project{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;text-align:left}.project.selected{border-color:#6d94bc;background:#f0f6fc}.project b{display:block;font-size:12px;color:#29415f}.project small{font-size:10px;color:var(--muted)}
+.modalbg{display:none;position:fixed;inset:0;background:#14283d88;z-index:10;align-items:center;justify-content:center;padding:20px}.modalbg.show{display:flex}.modal{max-width:520px;width:100%;background:white;border-radius:14px;padding:20px}.modal h3{margin:0 0 7px;color:#29415f}.modal p{font-size:13px;color:#5d6c7d}.modalfoot{text-align:right}
+footer{text-align:center;color:#8995a2;font-size:10px;margin:22px 0 0}
+@media(max-width:900px){.adminlayout{grid-template-columns:1fr}.sidenav{display:flex;overflow:auto;gap:4px}.sidenav button{white-space:nowrap;width:auto}}
+@media(max-width:700px){header{padding:14px 16px}.topnote{display:none}.wrap{padding:14px 12px}.head{display:block}.head>.tag{margin-top:9px}.two,.three,.four,.mini-cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.heroicon{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">⌘</div><div><h1>Bootcamp ITM Inclusivo</h1><p>Programación y Analítica de Datos · Plataforma demostrativa</p></div></div>
+ <span class="topnote">Prototipo académico</span>
+</header>
+<main class="wrap">
+ <div class="modebar">
+  <button class="active" data-view="estudiante">Portal para estudiantes</button>
+  <button data-view="admin">Panel administrativo</button>
+ </div>
+
+ <!-- INTERFAZ ESTUDIANTIL -->
+ <section class="view active" id="view-estudiante">
+  <div class="head"><div><h2>Solicitud de participación y beca</h2><p class="lead">Una experiencia sencilla para conocer el programa y presentar la solicitud sin formularios extensos ni preguntas innecesarias.</p></div><span class="tag">Área de estudiantes</span></div>
+  <div class="hero"><div><h3>Tu talento tiene espacio en la tecnología</h3><p>El Bootcamp ofrece formación en programación y analítica de datos mediante actividades prácticas, proyectos colaborativos y acompañamiento educativo.</p><div class="steps"><span class="step">1. Completa tus datos básicos</span><span class="step">2. Indica tu interés</span><span class="step">3. Envía tu solicitud</span></div></div><div class="heroicon">🎓</div></div>
+  <div class="card form">
+   <div class="formhead"><h3>Formulario de postulación</h3><p>Completa únicamente la información necesaria para iniciar tu solicitud.</p></div>
+   <form id="studentForm">
+    <div class="formgrid">
+     <div class="field full"><label for="stuName">Nombre completo</label><input id="stuName" required placeholder="Escribe tu nombre y apellidos"></div>
+     <div class="field"><label for="stuEmail">Correo electrónico de contacto</label><input id="stuEmail" type="email" required placeholder="correo@ejemplo.com"></div>
+     <div class="field"><label for="stuSchool">Año que cursas</label><select id="stuSchool" required><option value="">Selecciona una opción</option><option>Penúltimo año de secundaria</option><option>Último año de secundaria</option></select></div>
+     <div class="field"><label for="stuInterest">¿Qué área te interesa?</label><select id="stuInterest" required><option value="">Selecciona una opción</option><option>Programación</option><option>Analítica de datos</option><option>Ambas áreas</option><option>Aún no lo tengo definido</option></select></div>
+     <div class="field"><label for="stuGender">Género (opcional)</label><select id="stuGender"><option value="">Prefiero no responder</option><option>Mujer</option><option>Hombre</option><option>Otra identidad</option></select><span class="helper">Este dato no se utiliza para asignar una puntuación ni decidir la beca.</span></div>
+     <div class="field full"><label for="stuMotivation">¿Qué te gustaría aprender o crear con tecnología? (opcional)</label><textarea id="stuMotivation" rows="2" placeholder="Puedes compartir brevemente tu interés"></textarea></div>
+    </div>
+    <div class="note">El dato de género se propone únicamente para analizar, de forma agregada, la equidad en el acceso y la participación. Su recopilación debe validarse con las reglas institucionales de privacidad, la base jurídica y las autorizaciones aplicables a personas menores de edad. No debe estar disponible para quien puntúa las candidaturas.</div>
+    <div class="actions" style="margin-top:14px"><button class="btn" type="submit">Enviar solicitud de ejemplo</button><button class="btn secondary" type="reset">Limpiar</button></div>
+    <div class="success" id="studentSuccess">Solicitud de demostración completada. No se envió ni almacenó información.</div>
+   </form>
+  </div>
+ </section>
+
+ <!-- PANEL ADMINISTRATIVO -->
+ <section class="view" id="view-admin">
+  <div class="head"><div><h2>Panel de gestión del Bootcamp</h2><p class="lead">Vista para el equipo institucional responsable de admisión, formación, acompañamiento y evaluación del programa.</p></div><span class="tag">Área administrativa</span></div>
+  <div class="adminlayout">
+   <nav class="sidenav">
+    <button class="active" data-admin="resumen">Resumen general</button>
+    <button data-admin="becas">1. Becas y gobernanza</button>
+    <button data-admin="diseno">2. Diseño instruccional</button>
+    <button data-admin="acompanamiento">3. Acompañamiento</button>
+    <button data-admin="seguimiento">4. Seguimiento</button>
+   </nav>
+   <div>
+    <section class="adminsection active" id="admin-resumen">
+     <div class="hero"><div><h3>Gestión integral e inclusiva</h3><p>Panel institucional para coordinar el acceso, la formación, el acompañamiento y la mejora continua del Bootcamp, con criterios centrados en las capacidades y oportunidades de aprendizaje de cada persona.</p></div><div class="heroicon">📊</div></div>
+     <div class="grid four">
+      <div class="card stat"><div><span>Acceso equitativo</span><strong>Transparente</strong><span>Requisitos y criterios claros</span></div><div class="iconbox">🎓</div></div>
+      <div class="card stat"><div><span>Selección responsable</span><strong>Sin sesgos</strong><span>Revisión y supervisión humana</span></div><div class="iconbox">⚖️</div></div>
+      <div class="card stat"><div><span>Componentes integrados</span><strong>4</strong><span>Acciones coordinadas</span></div><div class="iconbox">🧭</div></div>
+      <div class="card stat"><div><span>Gestión institucional</span><strong>Continua</strong><span>Evaluación y mejora del programa</span></div><div class="iconbox">🤝</div></div>
+     </div>
+     <div class="sectiontitle"><h3>Los cuatro componentes del modelo</h3><span>Selecciona cada apartado en el menú</span></div>
+     <div class="mini-cards">
+      <div class="mini"><b>1. Acceso y becas</b><p>Auditoría, criterios transparentes y revisión humana.</p></div>
+      <div class="mini"><b>2. Diseño instruccional</b><p>Currículo contextualizado, DUA y proyectos diversos.</p></div>
+      <div class="mini"><b>3. Acompañamiento</b><p>Mentorías, formación docente y ambiente seguro.</p></div>
+      <div class="mini"><b>4. Seguimiento</b><p>Indicadores, auditorías periódicas y ajustes.</p></div>
+     </div>
+     <div class="note blue">La vista general no muestra atributos personales ni utiliza datos demográficos para valorar candidaturas. La selección se fundamenta en criterios pertinentes, aplicados de forma uniforme y con supervisión humana.</div>
+    </section>
+
+    <section class="adminsection" id="admin-becas">
+     <div class="sectiontitle" style="margin-top:0"><h3>1. Acceso equitativo y gobernanza del sistema de becas</h3><span class="tag blue">Componente 1</span></div>
+     <div class="grid two">
+      <div class="card"><h3>Controles de auditoría del algoritmo</h3><p>Lista de verificación para el equipo técnico y el comité responsable.</p>
+       <label class="check"><input type="checkbox" class="auditcheck"> Revisar origen, calidad y representatividad de los datos de entrenamiento.</label>
+       <label class="check"><input type="checkbox" class="auditcheck"> Examinar variables que puedan actuar como indicadores indirectos de género.</label>
+       <label class="check"><input type="checkbox" class="auditcheck"> Comparar tasas de selección y posibles errores entre grupos.</label>
+       <label class="check"><input type="checkbox" class="auditcheck"> Documentar criterios, resultados, versiones y modificaciones del modelo.</label>
+       <label class="check"><input type="checkbox" class="auditcheck"> Establecer revisión humana y mecanismo de reconsideración.</label>
+       <div class="metric"><span>Controles revisados</span><strong id="auditText">0 de 5</strong></div><div class="progress"><span id="auditBar" style="width:0%"></span></div>
+      </div>
+      <div class="card"><h3>Flujo de asignación responsable</h3>
+       <div class="module"><div class="moduleico">📥</div><div><strong>Recepción de solicitud</strong><p>Recopilar datos mínimos y comunicar su finalidad.</p></div></div>
+       <div class="module"><div class="moduleico">🔎</div><div><strong>Revisión técnica</strong><p>Verificar datos, variables y resultados del modelo.</p></div></div>
+       <div class="module"><div class="moduleico">👥</div><div><strong>Valoración humana</strong><p>Aplicar criterios públicos y documentar la decisión.</p></div></div>
+       <div class="module"><div class="moduleico">📨</div><div><strong>Comunicación y apelación</strong><p>Informar el resultado y ofrecer revisión.</p></div></div>
+       <div class="note green">El género no debe formar parte de la puntuación. Su uso se limita al análisis agregado de equidad, cuando sea lícito y esté debidamente autorizado.</div>
+      </div>
+     </div>
+     <div class="note">El panel separa los datos demográficos de la valoración individual. El acceso a información de género debe restringirse al personal autorizado para evaluación de equidad, nunca a quienes asignan la puntuación de las candidaturas.</div>
+    </section>
+
+    <section class="adminsection" id="admin-diseno">
+     <div class="sectiontitle" style="margin-top:0"><h3>2. Rediseño instruccional con perspectiva de género</h3><span class="tag purple">Componente 2</span></div>
+     <div class="grid two">
+      <div class="card"><h3>Ruta curricular propuesta</h3>
+       <div class="module"><div class="moduleico">🧭</div><div><strong>1. Pensamiento computacional</strong><p>Problemas, patrones y diseño de algoritmos.</p></div></div>
+       <div class="module"><div class="moduleico">⌨️</div><div><strong>2. Fundamentos de programación</strong><p>Variables, decisiones, ciclos y programas sencillos.</p></div></div>
+       <div class="module"><div class="moduleico">📊</div><div><strong>3. Analítica de datos</strong><p>Organización, análisis y visualización de información.</p></div></div>
+       <div class="module"><div class="moduleico">🛡️</div><div><strong>4. Ética, sesgos y privacidad</strong><p>Uso responsable de IA y protección de datos.</p></div></div>
+       <div class="module"><div class="moduleico">🌟</div><div><strong>5. Proyecto integrador</strong><p>Desarrollo y presentación de una solución tecnológica.</p></div></div>
+      </div>
+      <div class="card"><h3>Contextos de proyectos para elegir</h3><p>Las opciones se ofrecen a todas las personas participantes, sin asignar intereses o capacidades según el género.</p>
+       <div class="projectgrid">
+        <button class="project" onclick="chooseProject(this,'Ambiente y sostenibilidad')"><b>🌱 Ambiente</b><small>Datos de agua, residuos o biodiversidad.</small></button>
+        <button class="project" onclick="chooseProject(this,'Movilidad y comunidad')"><b>🚲 Movilidad</b><small>Transporte y accesibilidad comunitaria.</small></button>
+        <button class="project" onclick="chooseProject(this,'Cultura y deporte')"><b>🎭 Cultura y deporte</b><small>Actividades culturales y deportivas.</small></button>
+        <button class="project" onclick="chooseProject(this,'Accesibilidad')"><b>♿ Accesibilidad</b><small>Soluciones para reducir barreras.</small></button>
+       </div>
+       <div class="note blue" id="chosenProject">Selecciona un contexto para ver cómo se aplicaría en un proyecto.</div>
+      </div>
+     </div>
+     <div class="note green">El diseño se apoya en actividades prácticas, aprendizaje basado en proyectos, variedad de referentes, instrucciones claras y distintas formas de participación y demostración del aprendizaje, considerando principios del DUA.</div>
+    </section>
+
+    <section class="adminsection" id="admin-acompanamiento">
+     <div class="sectiontitle" style="margin-top:0"><h3>3. Acompañamiento y ambiente de aprendizaje seguro</h3><span class="tag green">Componente 3</span></div>
+     <div class="grid three">
+      <div class="card"><div class="iconbox">👩‍🏫</div><h3 style="margin-top:10px">Formación docente</h3><p>Preparación en perspectiva de género, detección de sesgos, estrategias inclusivas y diseño de actividades sin estereotipos.</p></div>
+      <div class="card"><div class="iconbox">🌟</div><h3 style="margin-top:10px">Mentorías y referentes</h3><p>Vinculación con mujeres profesionales y estudiantes avanzadas de áreas STEM, con espacios de orientación y consulta.</p></div>
+      <div class="card"><div class="iconbox">🤝</div><h3 style="margin-top:10px">Trabajo colaborativo</h3><p>Equipos diversos, rotación de roles y participación equilibrada en programación, análisis y presentación.</p></div>
+      <div class="card"><div class="iconbox">🛡️</div><h3 style="margin-top:10px">Convivencia segura</h3><p>Acuerdos de respeto, prevención de hostigamiento y discriminación y canales para solicitar apoyo.</p></div>
+      <div class="card"><div class="iconbox">💬</div><h3 style="margin-top:10px">Retroalimentación</h3><p>Acompañamiento durante las actividades y oportunidades para expresar necesidades o dificultades.</p></div>
+      <div class="card"><div class="iconbox">♿</div><h3 style="margin-top:10px">Accesibilidad y participación</h3><p>Recursos accesibles y diversas formas de participar y demostrar los aprendizajes.</p></div>
+     </div>
+    </section>
+
+    <section class="adminsection" id="admin-seguimiento">
+     <div class="sectiontitle" style="margin-top:0"><h3>4. Seguimiento y mejora continua</h3><span class="tag gold">Componente 4</span></div>
+     <div class="grid two">
+      <div class="card"><h3>Indicadores de seguimiento</h3>
+       <div class="module"><div class="moduleico">📨</div><div><strong>Acceso</strong><p>Postulaciones, admisión y asignación de becas, con análisis agregado por género cuando corresponda.</p></div></div>
+       <div class="module"><div class="moduleico">📚</div><div><strong>Permanencia</strong><p>Asistencia, participación, continuidad y finalización del Bootcamp.</p></div></div>
+       <div class="module"><div class="moduleico">💬</div><div><strong>Experiencia de aprendizaje</strong><p>Percepción de pertenencia, seguridad, colaboración y pertinencia curricular.</p></div></div>
+       <div class="module"><div class="moduleico">⚖️</div><div><strong>Gobernanza tecnológica</strong><p>Auditorías, hallazgos, acciones correctivas y revisión de decisiones.</p></div></div>
+      </div>
+      <div class="card"><h3>Ciclo de mejora continua</h3>
+       <div class="module"><div class="moduleico">1️⃣</div><div><strong>Recopilar evidencia</strong><p>Con datos mínimos, protegidos y pertinentes.</p></div></div>
+       <div class="module"><div class="moduleico">2️⃣</div><div><strong>Analizar brechas</strong><p>Identificar diferencias de acceso, participación y resultados.</p></div></div>
+       <div class="module"><div class="moduleico">3️⃣</div><div><strong>Aplicar ajustes</strong><p>Corregir criterios, materiales, estrategias y apoyos.</p></div></div>
+       <div class="module"><div class="moduleico">4️⃣</div><div><strong>Volver a evaluar</strong><p>Comprobar los cambios y documentar resultados.</p></div></div>
+       <div class="note">La información de género se analizará de forma agregada y con acceso restringido. La recopilación debe validarse con las reglas de privacidad, la base jurídica y las autorizaciones aplicables a adolescentes.</div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+ </section>
+ <footer>Prototipo académico demostrativo · No es un sistema oficial del ITM ni procesa solicitudes reales.</footer>
+</main>
+<div class="modalbg" id="modal"><div class="modal"><h3 id="modalTitle">Información</h3><p id="modalText"></p><div class="modalfoot"><button class="btn" onclick="closeModal()">Cerrar</button></div></div></div>
+<script>
+document.querySelectorAll('.modebar button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.modebar button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById('view-'+b.dataset.view).classList.add('active');
+}));
+document.querySelectorAll('.sidenav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.sidenav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.adminsection').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById('admin-'+b.dataset.admin).classList.add('active');
+}));
+document.getElementById('studentForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.target.reportValidity())return;
+ document.getElementById('studentSuccess').style.display='block';e.target.reset();
+});
+document.getElementById('studentForm').addEventListener('reset',()=>document.getElementById('studentSuccess').style.display='none');
+document.querySelectorAll('.auditcheck').forEach(c=>c.addEventListener('change',()=>{
+ let n=document.querySelectorAll('.auditcheck:checked').length;
+ document.getElementById('auditText').textContent=n+' de 5';
+ document.getElementById('auditBar').style.width=(n/5*100)+'%';
+}));
+function chooseProject(el,name){
+ document.querySelectorAll('.project').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ document.getElementById('chosenProject').textContent='Contexto seleccionado: '+name+'. El equipo puede definir un reto y desarrollar una solución con programación o analítica de datos.';
+}
+function openModal(title,text){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
